@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<lab name="enterprise-multi-branch-ccna" id="36d7135d-4469-4c0c-9fa8-42236186559d" version="1" scripttimeout="300" lock="0" author="neteng" description="Multi-Branch Enterprise CCNA Lab (HQ + 2 Branches + Dual ISP)">
+  <topology>
+    <nodes>
+      <node id="6" name="ISP1-R1" type="iol" template="l3_iol" image="i86bi_Linux-L3-AdvEnterpriseK9-M2_157_3_May_2018.bin" console="telnet" ethernet="2" left="480" top="80" icon="Router Blue.png" config="0" delay="0" nvram="1024" ram="256" serial="0" keepalive="1" cpulimit="1">
+        <interface id="0" name="e0/0" type="ethernet" network_id="1"/>
+        <interface id="16" name="e0/1" type="ethernet" network_id="3"/>
+        <interface id="32" name="e0/2" type="ethernet" network_id="5"/>
+        <interface id="48" name="e0/3" type="ethernet" network_id="7"/>
+      </node>
+      <node id="7" name="ISP2-R2" type="iol" template="l3_iol" image="i86bi_Linux-L3-AdvEnterpriseK9-M2_157_3_May_2018.bin" console="telnet" ethernet="2" left="780" top="80" icon="Router Blue.png" config="0" delay="0" nvram="1024" ram="256" serial="0" keepalive="1" cpulimit="1">
+        <interface id="0" name="e0/0" type="ethernet" network_id="2"/>
+        <interface id="16" name="e0/1" type="ethernet" network_id="4"/>
+        <interface id="32" name="e0/2" type="ethernet" network_id="6"/>
+        <interface id="48" name="e0/3" type="ethernet" network_id="7"/>
+      </node>
+      <node id="1" name="HQ-EDGE-R1" type="iol" template="l3_iol" image="i86bi_Linux-L3-AdvEnterpriseK9-M2_157_3_May_2018.bin" console="telnet" ethernet="2" left="630" top="230" icon="Router Blue.png" config="0" delay="0" nvram="1024" ram="256" serial="0" keepalive="1" cpulimit="1">
+        <interface id="0" name="e0/0" type="ethernet" network_id="1"/>
+        <interface id="16" name="e0/1" type="ethernet" network_id="2"/>
+        <interface id="32" name="e0/2" type="ethernet" network_id="8"/>
+        <interface id="48" name="e0/3" type="ethernet" network_id="9"/>
+      </node>
+      <node id="2" name="HQ-CORE-SW1" type="iol" template="l2_iol" image="i86bi_Linux-L2-AdvEnterpriseK9-M_152_May_2018.bin" console="telnet" ethernet="3" left="520" top="360" icon="Switch-Green.png" config="0" delay="0" nvram="1024" ram="256" serial="0" keepalive="1" cpulimit="1">
+        <interface id="0" name="e0/0" type="ethernet" network_id="8"/>
+        <interface id="1" name="e1/0" type="ethernet" network_id="12"/>
+        <interface id="16" name="e0/1" type="ethernet" network_id="10"/>
+        <interface id="17" name="e1/1" type="ethernet" network_id="14"/>
+        <interface id="32" name="e0/2" type="ethernet" network_id="11"/>
+      </node>
+      <node id="3" name="HQ-CORE-SW2" type="iol" template="l2_iol" image="i86bi_Linux-L2-AdvEnterpriseK9-M_152_May_2018.bin" console="telnet" ethernet="3" left="740" top="360" icon="Switch-Green.png" config="0" delay="0" nvram="1024" ram="256" serial="0" keepalive="1" cpulimit="1">
+        <interface id="0" name="e0/0" type="ethernet" network_id="9"/>
+        <interface id="1" name="e1/0" type="ethernet" network_id="13"/>
+        <interface id="16" name="e0/1" type="ethernet" network_id="10"/>
+        <interface id="17" name="e1/1" type="ethernet" network_id="15"/>
+        <interface id="32" name="e0/2" type="ethernet" network_id="11"/>
+      </node>
+      <node id="4" name="HQ-ACC-SW1" type="iol" template="l2_iol" image="i86bi_Linux-L2-AdvEnterpriseK9-M_152_May_2018.bin" console="telnet" ethernet="2" left="520" top="490" icon="Switch.png" config="0" delay="0" nvram="1024" ram="256" serial="0" keepalive="1" cpulimit="1">
+        <interface id="0" name="e0/0" type="ethernet" network_id="12"/>
+        <interface id="1" name="e1/0" type="ethernet" network_id="16"/>
+        <interface id="16" name="e0/1" type="ethernet" network_id="13"/>
+        <interface id="17" name="e1/1" type="ethernet" network_id="17"/>
+      </node>
+      <node id="5" name="HQ-ACC-SW2" type="iol" template="l2_iol" image="i86bi_Linux-L2-AdvEnterpriseK9-M_152_May_2018.bin" console="telnet" ethernet="2" left="740" top="490" icon="Switch.png" config="0" delay="0" nvram="1024" ram="256" serial="0" keepalive="1" cpulimit="1">
+        <interface id="0" name="e0/0" type="ethernet" network_id="14"/>
+        <interface id="1" name="e1/0" type="ethernet" network_id="18"/>
+        <interface id="16" name="e0/1" type="ethernet" network_id="15"/>
+        <interface id="17" name="e1/1" type="ethernet" network_id="19"/>
+      </node>
+      <node id="12" name="HQ-PC-STAFF" type="vpcs" template="vpcs" image="" console="telnet" ethernet="1" left="450" top="620" icon="Desktop.png" config="0" delay="0" cpulimit="1">
+        <interface id="0" name="eth0" type="ethernet" network_id="16"/>
+      </node>
+      <node id="13" name="HQ-PC-IT" type="vpcs" template="vpcs" image="" console="telnet" ethernet="1" left="580" top="620" icon="Desktop.png" config="0" delay="0" cpulimit="1">
+        <interface id="0" name="eth0" type="ethernet" network_id="17"/>
+      </node>
+      <node id="14" name="HQ-SRV-APP" type="vpcs" template="vpcs" image="" console="telnet" ethernet="1" left="710" top="620" icon="Server.png" config="0" delay="0" cpulimit="1">
+        <interface id="0" name="eth0" type="ethernet" network_id="18"/>
+      </node>
+      <node id="15" name="HQ-SRV-MGMT" type="docker" template="docker" image="alpine-mgmt:latest" console="telnet" ethernet="1" left="840" top="620" icon="Dockerserver-1.png" config="0" delay="0" ram="256" docker_options="--privileged">
+        <interface id="0" name="eth0" type="ethernet" network_id="19"/>
+      </node>
+      <node id="8" name="BR1-R1" type="iol" template="l3_iol" image="i86bi_Linux-L3-AdvEnterpriseK9-M2_157_3_May_2018.bin" console="telnet" ethernet="2" left="180" top="230" icon="Router Blue.png" config="0" delay="0" nvram="1024" ram="256" serial="0" keepalive="1" cpulimit="1">
+        <interface id="0" name="e0/0" type="ethernet" network_id="3"/>
+        <interface id="16" name="e0/1" type="ethernet" network_id="4"/>
+        <interface id="32" name="e0/2" type="ethernet" network_id="20"/>
+      </node>
+      <node id="9" name="BR1-SW1" type="iol" template="l2_iol" image="i86bi_Linux-L2-AdvEnterpriseK9-M_152_May_2018.bin" console="telnet" ethernet="2" left="180" top="380" icon="Switch.png" config="0" delay="0" nvram="1024" ram="256" serial="0" keepalive="1" cpulimit="1">
+        <interface id="0" name="e0/0" type="ethernet" network_id="20"/>
+        <interface id="16" name="e0/1" type="ethernet" network_id="21"/>
+        <interface id="32" name="e0/2" type="ethernet" network_id="22"/>
+      </node>
+      <node id="16" name="BR1-PC-STAFF" type="vpcs" template="vpcs" image="" console="telnet" ethernet="1" left="110" top="520" icon="Desktop.png" config="0" delay="0" cpulimit="1">
+        <interface id="0" name="eth0" type="ethernet" network_id="21"/>
+      </node>
+      <node id="17" name="BR1-PC-GUEST" type="vpcs" template="vpcs" image="" console="telnet" ethernet="1" left="250" top="520" icon="Desktop.png" config="0" delay="0" cpulimit="1">
+        <interface id="0" name="eth0" type="ethernet" network_id="22"/>
+      </node>
+      <node id="10" name="BR2-R1" type="iol" template="l3_iol" image="i86bi_Linux-L3-AdvEnterpriseK9-M2_157_3_May_2018.bin" console="telnet" ethernet="2" left="1080" top="230" icon="Router Blue.png" config="0" delay="0" nvram="1024" ram="256" serial="0" keepalive="1" cpulimit="1">
+        <interface id="0" name="e0/0" type="ethernet" network_id="5"/>
+        <interface id="16" name="e0/1" type="ethernet" network_id="6"/>
+        <interface id="32" name="e0/2" type="ethernet" network_id="23"/>
+      </node>
+      <node id="11" name="BR2-SW1" type="iol" template="l2_iol" image="i86bi_Linux-L2-AdvEnterpriseK9-M_152_May_2018.bin" console="telnet" ethernet="2" left="1080" top="380" icon="Switch.png" config="0" delay="0" nvram="1024" ram="256" serial="0" keepalive="1" cpulimit="1">
+        <interface id="0" name="e0/0" type="ethernet" network_id="23"/>
+        <interface id="16" name="e0/1" type="ethernet" network_id="24"/>
+        <interface id="32" name="e0/2" type="ethernet" network_id="25"/>
+      </node>
+      <node id="18" name="BR2-PC-STAFF" type="vpcs" template="vpcs" image="" console="telnet" ethernet="1" left="1010" top="520" icon="Desktop.png" config="0" delay="0" cpulimit="1">
+        <interface id="0" name="eth0" type="ethernet" network_id="24"/>
+      </node>
+      <node id="19" name="BR2-PC-GUEST" type="vpcs" template="vpcs" image="" console="telnet" ethernet="1" left="1150" top="520" icon="Desktop.png" config="0" delay="0" cpulimit="1">
+        <interface id="0" name="eth0" type="ethernet" network_id="25"/>
+      </node>
+    </nodes>
+    <networks>
+      <network id="1" type="bridge" name="NET-HQ-ISP1" left="0" top="0" visibility="0" icon="lan.png"/>
+      <network id="2" type="bridge" name="NET-HQ-ISP2" left="0" top="0" visibility="0" icon="lan.png"/>
+      <network id="3" type="bridge" name="NET-BR1-ISP1" left="0" top="0" visibility="0" icon="lan.png"/>
+      <network id="4" type="bridge" name="NET-BR1-ISP2" left="0" top="0" visibility="0" icon="lan.png"/>
+      <network id="5" type="bridge" name="NET-BR2-ISP1" left="0" top="0" visibility="0" icon="lan.png"/>
+      <network id="6" type="bridge" name="NET-BR2-ISP2" left="0" top="0" visibility="0" icon="lan.png"/>
+      <network id="7" type="bridge" name="NET-ISP1-ISP2" left="0" top="0" visibility="0" icon="lan.png"/>
+      <network id="8" type="bridge" name="NET-HQ-EDGE-CORE1" left="0" top="0" visibility="0" icon="lan.png"/>
+      <network id="9" type="bridge" name="NET-HQ-EDGE-CORE2" left="0" top="0" visibility="0" icon="lan.png"/>
+      <network id="10" type="bridge" name="NET-CORE1-CORE2-A" left="0" top="0" visibility="0" icon="lan.png"/>
+      <network id="11" type="bridge" name="NET-CORE1-CORE2-B" left="0" top="0" visibility="0" icon="lan.png"/>
+      <network id="12" type="bridge" name="NET-CORE1-ACC1" left="0" top="0" visibility="0" icon="lan.png"/>
+      <network id="13" type="bridge" name="NET-CORE2-ACC1" left="0" top="0" visibility="0" icon="lan.png"/>
+      <network id="14" type="bridge" name="NET-CORE1-ACC2" left="0" top="0" visibility="0" icon="lan.png"/>
+      <network id="15" type="bridge" name="NET-CORE2-ACC2" left="0" top="0" visibility="0" icon="lan.png"/>
+      <network id="16" type="bridge" name="NET-HQ-PC-STAFF" left="0" top="0" visibility="0" icon="lan.png"/>
+      <network id="17" type="bridge" name="NET-HQ-PC-IT" left="0" top="0" visibility="0" icon="lan.png"/>
+      <network id="18" type="bridge" name="NET-HQ-SRV-APP" left="0" top="0" visibility="0" icon="lan.png"/>
+      <network id="19" type="bridge" name="NET-HQ-SRV-MGMT" left="0" top="0" visibility="0" icon="lan.png"/>
+      <network id="20" type="bridge" name="NET-BR1-ROAS" left="0" top="0" visibility="0" icon="lan.png"/>
+      <network id="21" type="bridge" name="NET-BR1-STAFF" left="0" top="0" visibility="0" icon="lan.png"/>
+      <network id="22" type="bridge" name="NET-BR1-GUEST" left="0" top="0" visibility="0" icon="lan.png"/>
+      <network id="23" type="bridge" name="NET-BR2-ROAS" left="0" top="0" visibility="0" icon="lan.png"/>
+      <network id="24" type="bridge" name="NET-BR2-STAFF" left="0" top="0" visibility="0" icon="lan.png"/>
+      <network id="25" type="bridge" name="NET-BR2-GUEST" left="0" top="0" visibility="0" icon="lan.png"/>
+    </networks>
+  </topology>
+</lab>
