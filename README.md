@@ -6,9 +6,9 @@ Multi-branch enterprise networking lab built on PNETLab (1 HQ, 2 Branches, Dual 
 - IP Plan: [docs/ip-plan.md](docs/ip-plan.md)
 - Topology file: `topologies/master-topology.unl`
 
-Progress is published phase by phase across 5 stages:
-1. `phase-01-base-hardening/`
-2. `phase-02-switching-redundancy/`
-3. `phase-03-routing-wan/`
-4. `phase-04-ip-services/`
-5. `phase-05-security-hardening/`
+Progress across 5 phases:
+1. `phase-01-base-hardening/` (complete)
+2. `phase-02-switching-redundancy/` (upcoming)
+3. `phase-03-routing-wan/` (upcoming)
+4. `phase-04-ip-services/` (upcoming)
+5. `phase-05-security-hardening/` (upcoming)

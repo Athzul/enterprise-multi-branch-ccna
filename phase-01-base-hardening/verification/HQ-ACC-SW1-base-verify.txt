@@ -1,0 +1,44 @@
+=== HQ-ACC-SW1# show ip ssh ===
+show ip ssh
+SSH Enabled - version 2.0
+Authentication methods:publickey,keyboard-interactive,password
+Authentication Publickey Algorithms:x509v3-ssh-rsa,ssh-rsa
+Hostkey Algorithms:x509v3-ssh-rsa,ssh-rsa
+Encryption Algorithms:aes128-ctr,aes192-ctr,aes256-ctr
+MAC Algorithms:hmac-sha1,hmac-sha1-96
+Authentication timeout: 60 secs; Authentication retries: 3
+Minimum expected Diffie Hellman key size : 1024 bits
+IOS Keys in SECSH format(ssh-rsa, base64 encoded): HQ-ACC-SW1.lab.local
+ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABAQCRvqwpyzShQP1tXgRS6hJrwyWVKGO0hvdxgKdACAwA
+R3MeQGc6KbwZzmRknmZG46SKwYW33zsqNjiOnz2w9b8bEfAYL7KZkFMuvOp4NDs4MG4+iZPVjw+KdeQD
+pE/suKw80f2x9fI+QOBA/3mUnDlQ50awK4AMgaDDiExP7AhbnyNYps9oeT2heg7fv/ZyyeBrUTYt779E
+VU/M4lVjXnYGQ7D42rrYoFQFJjNBM0DH118+BznJ9cW6b2xyEY72B97xIWgG7G9phsttUrF5WvMucaky
+KqZ3ju6PRb6IEoqr0B6gRzrV4uL755BthmOjq2tutt63W9bz+a2zI9yrXfK3                    
+HQ-ACC-SW1#
+HQ-ACC-SW1#
+
+=== HQ-ACC-SW1# show version | include uptime|Cisco IOS Software ===
+show version | include uptime|Cisco IOS Software
+Cisco IOS Software, Linux Software (I86BI_LINUXL2-ADVENTERPRISEK9-M), Version 15.2(CML_NIGHTLY_20180510)FLO_DSGS7, EARLY DEPLOYMENT DEVELOPMENT BUILD, synced to  V152_6_0_81_E
+HQ-ACC-SW1 uptime is 8 minutes
+HQ-ACC-SW1#
+HQ-ACC-SW1#
+
+=== HQ-ACC-SW1# show running-config | section line vty|line con|username|ip ssh ===
+show running-config | section line vty|line con|username|ip ssh
+username admin privilege 15 secret 5 $1$MrfK$qcwWxhWMWPvD56U1UEEU10
+ip ssh time-out 60
+ip ssh version 2
+ip ssh server algorithm encryption aes128-ctr aes192-ctr aes256-ctr
+ip ssh client algorithm encryption aes128-ctr aes192-ctr aes256-ctr
+line con 0
+ exec-timeout 15 0
+ logging synchronous
+ login local
+line vty 0 4
+ logging synchronous
+ login local
+ transport input ssh
+HQ-ACC-SW1#
+HQ-ACC-SW1#
+

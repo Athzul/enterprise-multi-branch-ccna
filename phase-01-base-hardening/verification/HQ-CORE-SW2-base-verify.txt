@@ -1,0 +1,44 @@
+=== HQ-CORE-SW2# show ip ssh ===
+show ip ssh
+SSH Enabled - version 2.0
+Authentication methods:publickey,keyboard-interactive,password
+Authentication Publickey Algorithms:x509v3-ssh-rsa,ssh-rsa
+Hostkey Algorithms:x509v3-ssh-rsa,ssh-rsa
+Encryption Algorithms:aes128-ctr,aes192-ctr,aes256-ctr
+MAC Algorithms:hmac-sha1,hmac-sha1-96
+Authentication timeout: 60 secs; Authentication retries: 3
+Minimum expected Diffie Hellman key size : 1024 bits
+IOS Keys in SECSH format(ssh-rsa, base64 encoded): HQ-CORE-SW2.lab.local
+ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABAQDlQzhBlDeiieItZOqcdaZP0+OEtyFrKY62lfkKDYJq
+vgzyiBKoqUuKE7B2kxqwANFoVz93hYSsvde9oyh3onVWqgrn8iFp8aNYXw5jVjf37QkCFYyDXLySL5mL
+EJERV5VZTzdXCpqWOMW27xXghjJ3pnPjMG+ig20UBN5DR7hgtYTF2cbxZRcaWFu7Gz2P6NbeGK63EMU2
+CdE7h4MeKBMm1hqB9jaLzN4qy93TL8jGC04za4yh6Fv6bD/WFEToO7tFx85fdk8hDJ9cdD8xwgqv+V2m
+sWM+7sK86BAlcwQqyo+ERrigqryEK/tZ3OkEkDAOEBKL0+ARJSS5brpPd8Uf                    
+HQ-CORE-SW2#
+HQ-CORE-SW2#
+
+=== HQ-CORE-SW2# show version | include uptime|Cisco IOS Software ===
+show version | include uptime|Cisco IOS Software
+Cisco IOS Software, Linux Software (I86BI_LINUXL2-ADVENTERPRISEK9-M), Version 15.2(CML_NIGHTLY_20180510)FLO_DSGS7, EARLY DEPLOYMENT DEVELOPMENT BUILD, synced to  V152_6_0_81_E
+HQ-CORE-SW2 uptime is 8 minutes
+HQ-CORE-SW2#
+HQ-CORE-SW2#
+
+=== HQ-CORE-SW2# show running-config | section line vty|line con|username|ip ssh ===
+show running-config | section line vty|line con|username|ip ssh
+username admin privilege 15 secret 5 $1$ibA0$ySg4X7koXq2HfXuXXPt4r/
+ip ssh time-out 60
+ip ssh version 2
+ip ssh server algorithm encryption aes128-ctr aes192-ctr aes256-ctr
+ip ssh client algorithm encryption aes128-ctr aes192-ctr aes256-ctr
+line con 0
+ exec-timeout 15 0
+ logging synchronous
+ login local
+line vty 0 4
+ logging synchronous
+ login local
+ transport input ssh
+HQ-CORE-SW2#
+HQ-CORE-SW2#
+

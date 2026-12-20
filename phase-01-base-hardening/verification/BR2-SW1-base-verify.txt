@@ -1,0 +1,44 @@
+=== BR2-SW1# show ip ssh ===
+show ip ssh
+SSH Enabled - version 2.0
+Authentication methods:publickey,keyboard-interactive,password
+Authentication Publickey Algorithms:x509v3-ssh-rsa,ssh-rsa
+Hostkey Algorithms:x509v3-ssh-rsa,ssh-rsa
+Encryption Algorithms:aes128-ctr,aes192-ctr,aes256-ctr
+MAC Algorithms:hmac-sha1,hmac-sha1-96
+Authentication timeout: 60 secs; Authentication retries: 3
+Minimum expected Diffie Hellman key size : 1024 bits
+IOS Keys in SECSH format(ssh-rsa, base64 encoded): BR2-SW1.lab.local
+ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABAQCzngUKMt/ZTKGwa1yRN5h/JEvm8PmQVEl+l8gFW/jX
+CtmxracYvpj6Pkq0hO2I6ZshmVqdmrQ4KAPchvAX2CYCoBCtCIKN73JNSt3vVdUQBLzewbqNqrstSWj2
+5DpTIvD8mwtbQoJ154xDxtGvHzN0mve10u76lLLbpLw8ZXwLJv27NLxD7eUx5eRyGydKVEjPS9392ikB
+b5rNnfUYbPWRZ3cs80GjWdm04mAk/KsZduj6DHH1c/KREGfX+RpDAXoqWdgol6c8xO6aJiAA8HTQwie8
+SnAr1ICb2jRWnR6wll6BqYr0xIzWNzCUyerxsv+nt3r5ZjMwoQS1esE+flWL                    
+BR2-SW1#
+BR2-SW1#
+
+=== BR2-SW1# show version | include uptime|Cisco IOS Software ===
+show version | include uptime|Cisco IOS Software
+Cisco IOS Software, Linux Software (I86BI_LINUXL2-ADVENTERPRISEK9-M), Version 15.2(CML_NIGHTLY_20180510)FLO_DSGS7, EARLY DEPLOYMENT DEVELOPMENT BUILD, synced to  V152_6_0_81_E
+BR2-SW1 uptime is 10 minutes
+BR2-SW1#
+BR2-SW1#
+
+=== BR2-SW1# show running-config | section line vty|line con|username|ip ssh ===
+show running-config | section line vty|line con|username|ip ssh
+username admin privilege 15 secret 5 $1$/58I$UMWtEQORLIgfiDfnaNX.k0
+ip ssh time-out 60
+ip ssh version 2
+ip ssh server algorithm encryption aes128-ctr aes192-ctr aes256-ctr
+ip ssh client algorithm encryption aes128-ctr aes192-ctr aes256-ctr
+line con 0
+ exec-timeout 15 0
+ logging synchronous
+ login local
+line vty 0 4
+ logging synchronous
+ login local
+ transport input ssh
+BR2-SW1#
+BR2-SW1#
+

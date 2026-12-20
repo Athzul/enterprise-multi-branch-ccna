@@ -1,0 +1,11 @@
+ISP1-R1      | SSH Enabled - version 2.0    | transport input ssh    | ISP1-R1 uptime is 10 minutes
+ISP2-R2      | SSH Enabled - version 2.0    | transport input ssh    | ISP2-R2 uptime is 10 minutes
+HQ-EDGE-R1   | SSH Enabled - version 2.0    | transport input ssh    | HQ-EDGE-R1 uptime is 11 minutes
+HQ-CORE-SW1  | SSH Enabled - version 2.0    | transport input ssh    | HQ-CORE-SW1 uptime is 8 minutes
+HQ-CORE-SW2  | SSH Enabled - version 2.0    | transport input ssh    | HQ-CORE-SW2 uptime is 8 minutes
+HQ-ACC-SW1   | SSH Enabled - version 2.0    | transport input ssh    | HQ-ACC-SW1 uptime is 8 minutes
+HQ-ACC-SW2   | SSH Enabled - version 2.0    | transport input ssh    | HQ-ACC-SW2 uptime is 9 minutes
+BR1-R1       | SSH Enabled - version 2.0    | transport input ssh    | BR1-R1 uptime is 12 minutes
+BR1-SW1      | SSH Enabled - version 2.0    | transport input ssh    | BR1-SW1 uptime is 9 minutes
+BR2-R1       | SSH Enabled - version 2.0    | transport input ssh    | BR2-R1 uptime is 12 minutes
+BR2-SW1      | SSH Enabled - version 2.0    | transport input ssh    | BR2-SW1 uptime is 10 minutes
