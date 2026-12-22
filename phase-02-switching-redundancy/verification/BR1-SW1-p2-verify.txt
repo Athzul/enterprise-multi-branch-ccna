@@ -1,0 +1,40 @@
+=== BR1-SW1# show vlan brief ===
+show vlan brief
+
+VLAN Name                             Status    Ports
+---- -------------------------------- --------- -------------------------------
+1    default                          active    Et0/3, Et1/0, Et1/1, Et1/2
+                                                Et1/3
+110  BR1_STAFF                        active    Et0/1
+120  BR1_GUEST                        active    Et0/2
+199  BR1_MGMT                         active    
+999  NATIVE_UNUSED                    active    
+1002 fddi-default                     act/unsup 
+1003 token-ring-default               act/unsup 
+1004 fddinet-default                  act/unsup 
+1005 trnet-default                    act/unsup 
+BR1-SW1#
+BR1-SW1#
+
+=== BR1-SW1# show interfaces trunk ===
+show interfaces trunk
+
+Port        Mode             Encapsulation  Status        Native vlan
+Et0/0       on               802.1q         trunking      999
+
+Port        Vlans allowed on trunk
+Et0/0       110,120,199,999
+
+Port        Vlans allowed and active in management domain
+Et0/0       110,120,199,999
+
+Port        Vlans in spanning tree forwarding state and not pruned
+Et0/0       110,120,199,999
+BR1-SW1#
+BR1-SW1#
+
+=== BR1-SW1# ping 10.20.99.1 ===
+ping 10.20.99.1
+Type escape sequence to abort.
+Sending 5, 100-byte ICMP Echos to 10.20.99.1, timeout is 2 seconds:
+
