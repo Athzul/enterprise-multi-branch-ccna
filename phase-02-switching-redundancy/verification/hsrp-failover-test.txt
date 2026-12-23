@@ -1,0 +1,98 @@
+##### BEFORE FAILOVER #####
+=== HQ-CORE-SW1# show standby brief ===
+show standby brief
+                     P indicates configured to preempt.
+                     |
+Interface   Grp  Pri P State   Active          Standby         Virtual IP
+Vl10        10   110 P Active  local           10.10.10.3      10.10.10.1
+Vl20        20   110 P Active  local           10.10.20.3      10.10.20.1
+Vl30        30   110 P Active  local           10.10.30.3      10.10.30.1
+Vl99        99   110 P Active  local           10.10.99.3      10.10.99.1
+HQ-CORE-SW1#
+HQ-CORE-SW1#
+
+=== HQ-CORE-SW2# show standby brief ===
+show standby brief
+                     P indicates configured to preempt.
+                     |
+Interface   Grp  Pri P State   Active          Standby         Virtual IP
+Vl10        10   100 P Standby 10.10.10.2      local           10.10.10.1
+Vl20        20   100 P Standby 10.10.20.2      local           10.10.20.1
+Vl30        30   100 P Standby 10.10.30.2      local           10.10.30.1
+Vl99        99   100 P Standby 10.10.99.2      local           10.10.99.1
+HQ-CORE-SW2#
+HQ-CORE-SW2#
+
+##### DURING FAILOVER (HQ-CORE-SW1 Vlan10 shutdown) #####
+=== HQ-CORE-SW1# show standby brief ===
+show standby brief
+                     P indicates configured to preempt.
+                     |
+Interface   Grp  Pri P State   Active          Standby         Virtual IP
+Vl10        10   110 P Init    unknown         unknown         10.10.10.1
+Vl20        20   110 P Active  local           10.10.20.3      10.10.20.1
+Vl30        30   110 P Active  local           10.10.30.3      10.10.30.1
+Vl99        99   110 P Active  local           10.10.99.3      10.10.99.1
+HQ-CORE-SW1#
+HQ-CORE-SW1#
+
+=== HQ-CORE-SW2# show standby brief ===
+show standby brief
+                     P indicates configured to preempt.
+                     |
+Interface   Grp  Pri P State   Active          Standby         Virtual IP
+Vl10        10   100 P Active  local           unknown         10.10.10.1
+Vl20        20   100 P Standby 10.10.20.2      local           10.10.20.1
+Vl30        30   100 P Standby 10.10.30.2      local           10.10.30.1
+Vl99        99   100 P Standby 10.10.99.2      local           10.10.99.1
+HQ-CORE-SW2#
+HQ-CORE-SW2#
+
+##### END-HOST REACHABILITY DURING FAILOVER #####
+=== HQ-PC-STAFF> ping 10.10.10.1 -c 4 ===
+ping 10.10.10.1 -c 4
+
+84 bytes from 10.10.10.1 icmp_seq=1 ttl=255 time=2.228 ms
+84 bytes from 10.10.10.1 icmp_seq=2 ttl=255 time=6.181 ms
+84 bytes from 10.10.10.1 icmp_seq=3 ttl=255 time=2.219 ms
+84 bytes from 10.10.10.1 icmp_seq=4 ttl=255 time=2.520 ms
+]0;HQ-PC-STAFF
+
+HQ-PC-STAFF>
+
+=== HQ-PC-STAFF> ping 10.10.30.20 -c 4 ===
+ping 10.10.30.20 -c 4
+
+84 bytes from 10.10.30.20 icmp_seq=1 ttl=61 time=3.698 ms
+84 bytes from 10.10.30.20 icmp_seq=2 ttl=61 time=3.912 ms
+84 bytes from 10.10.30.20 icmp_seq=3 ttl=61 time=4.339 ms
+84 bytes from 10.10.30.20 icmp_seq=4 ttl=61 time=4.570 ms
+]0;HQ-PC-STAFF
+
+HQ-PC-STAFF>
+
+##### AFTER RESTORE (HQ-CORE-SW1 Vlan10 no shutdown / preempt) #####
+=== HQ-CORE-SW1# show standby brief ===
+show standby brief
+                     P indicates configured to preempt.
+                     |
+Interface   Grp  Pri P State   Active          Standby         Virtual IP
+Vl10        10   110 P Active  local           unknown         10.10.10.1
+Vl20        20   110 P Active  local           10.10.20.3      10.10.20.1
+Vl30        30   110 P Active  local           10.10.30.3      10.10.30.1
+Vl99        99   110 P Active  local           10.10.99.3      10.10.99.1
+HQ-CORE-SW1#
+HQ-CORE-SW1#
+
+=== HQ-CORE-SW2# show standby brief ===
+show standby brief
+                     P indicates configured to preempt.
+                     |
+Interface   Grp  Pri P State   Active          Standby         Virtual IP
+Vl10        10   100 P Speak   10.10.10.2      unknown         10.10.10.1
+Vl20        20   100 P Standby 10.10.20.2      local           10.10.20.1
+Vl30        30   100 P Standby 10.10.30.2      local           10.10.30.1
+Vl99        99   100 P Standby 10.10.99.2      local           10.10.99.1
+HQ-CORE-SW2#
+HQ-CORE-SW2#
+
